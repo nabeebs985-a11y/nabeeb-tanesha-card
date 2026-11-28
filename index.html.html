@@ -1,0 +1,1520 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Tanesha Ali Shah &amp; Nabeeb Ahmed — Wedding Invitation</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@500;600&family=Great+Vibes&family=Inter:wght@300;400;500;600&family=Noto+Nastaliq+Urdu:wght@400;600&display=swap" rel="stylesheet" />
+  <style>
+    :root {
+      --sky-bg: #eaf3fc;
+      --sky-card: #f7fbff;
+      --ink-navy: #17365d;
+      --ink-muted: #49698e;
+      --accent-blue: #2f669d;
+      --accent-soft: #cfe3f7;
+    }
+
+    * {
+      box-sizing: border-box;
+      -webkit-tap-highlight-color: transparent;
+    }
+
+    html {
+      scroll-behavior: smooth;
+    }
+
+    body {
+      margin: 0;
+      font-family: 'Inter', sans-serif;
+      background: radial-gradient(circle at top, #dcebfa 0%, #c4dbf2 55%, #b2cde8 100%);
+      color: var(--ink-navy);
+      min-height: 100dvh;
+      overflow-x: hidden;
+    }
+
+    .font-script {
+      font-family: 'Great Vibes', cursive;
+    }
+
+    .font-serif-ornate {
+      font-family: 'Cinzel', serif;
+    }
+
+    .urdu-text {
+      font-family: 'Noto Nastaliq Urdu', 'Inter', serif;
+      line-height: 2.1;
+      direction: rtl;
+    }
+
+    /* Mobile stage framing on desktop while filling 100% width on mobile */
+    .phone-frame {
+      width: 100%;
+      max-width: 440px;
+      min-height: 100dvh;
+      margin: 0 auto;
+      position: relative;
+      background: linear-gradient(180deg, #eff6fd 0%, #e4f0fb 45%, #edf5fc 100%);
+      box-shadow: 0 24px 70px rgba(20, 52, 89, 0.22);
+      overflow-x: clip;
+    }
+
+    @media (min-width: 640px) {
+      .phone-frame {
+        margin: 1.5rem auto;
+        min-height: calc(100dvh - 3rem);
+        border-radius: 2.25rem;
+        border: 6px solid rgba(255, 255, 255, 0.85);
+      }
+    }
+
+    /* Watercolor & botanical background accents */
+    .watercolor-wash {
+      background-image:
+        radial-gradient(circle at 15% 12%, rgba(164, 205, 242, 0.55) 0%, transparent 45%),
+        radial-gradient(circle at 88% 20%, rgba(186, 219, 247, 0.5) 0%, transparent 42%),
+        radial-gradient(circle at 50% 62%, rgba(255, 255, 255, 0.72) 0%, transparent 60%),
+        radial-gradient(circle at 20% 88%, rgba(154, 198, 238, 0.45) 0%, transparent 48%);
+    }
+
+    /* Opening split envelope & wax seal overlay */
+    #cover-overlay {
+      position: fixed;
+      inset: 0;
+      z-index: 60;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      pointer-events: auto;
+      transition: opacity 0.6s ease, visibility 0.6s ease;
+    }
+
+    #cover-overlay.hidden-cover {
+      opacity: 0;
+      visibility: hidden;
+      pointer-events: none;
+    }
+
+    .cover-container {
+      width: 100%;
+      max-width: 440px;
+      height: 100dvh;
+      position: relative;
+      overflow: hidden;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    @media (min-width: 640px) {
+      .cover-container {
+        height: calc(100dvh - 3rem);
+        border-radius: 2.25rem;
+      }
+    }
+
+    .flap-left,
+    .flap-right {
+      position: absolute;
+      top: 0;
+      bottom: 0;
+      width: 52%;
+      background:
+        radial-gradient(circle at 30% 25%, rgba(255, 255, 255, 0.35), transparent 55%),
+        linear-gradient(135deg, #8fbbe6 0%, #6fa4d8 60%, #5c91c7 100%);
+      transition: transform 1.05s cubic-bezier(0.22, 1, 0.36, 1), opacity 0.9s ease;
+      box-shadow: inset 0 0 40px rgba(23, 54, 93, 0.16);
+      z-index: 2;
+    }
+
+    .flap-left {
+      left: 0;
+      clip-path: polygon(0 0, 100% 0, 42% 50%, 100% 100%, 0 100%);
+      transform-origin: left center;
+    }
+
+    .flap-right {
+      right: 0;
+      clip-path: polygon(0 0, 100% 0, 100% 100%, 0 100%, 58% 50%);
+      transform-origin: right center;
+    }
+
+    .opening-active .flap-left {
+      transform: translateX(-105%) rotate(-4deg);
+      opacity: 0.2;
+    }
+
+    .opening-active .flap-right {
+      transform: translateX(105%) rotate(4deg);
+      opacity: 0.2;
+    }
+
+    .wax-seal-btn {
+      position: relative;
+      z-index: 10;
+      width: 128px;
+      height: 128px;
+      border-radius: 9999px;
+      background:
+        radial-gradient(circle at 32% 28%, #85b7e8 0%, #4b83bc 55%, #2f5e8e 100%);
+      border: 3px solid rgba(234, 245, 255, 0.72);
+      box-shadow:
+        0 14px 30px rgba(20, 52, 89, 0.35),
+        inset 0 2px 8px rgba(255, 255, 255, 0.45),
+        inset 0 -6px 12px rgba(15, 39, 68, 0.35);
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      color: #f4f9ff;
+      cursor: pointer;
+      transition: transform 0.25s ease, box-shadow 0.25s ease, opacity 0.5s ease;
+    }
+
+    .wax-seal-btn:hover {
+      transform: scale(1.04);
+      box-shadow:
+        0 18px 34px rgba(20, 52, 89, 0.42),
+        inset 0 2px 10px rgba(255, 255, 255, 0.55);
+    }
+
+    .wax-seal-btn:active {
+      transform: scale(0.96);
+    }
+
+    .opening-active .wax-seal-btn {
+      transform: scale(1.25);
+      opacity: 0;
+    }
+
+    /* Floating petals & butterflies */
+    .floating-layer {
+      position: fixed;
+      inset: 0;
+      pointer-events: none;
+      z-index: 15;
+      overflow: hidden;
+    }
+
+    @keyframes driftDown {
+      0% {
+        transform: translate3d(0, -10vh, 0) rotate(0deg);
+        opacity: 0;
+      }
+      12% {
+        opacity: 0.85;
+      }
+      88% {
+        opacity: 0.85;
+      }
+      100% {
+        transform: translate3d(42px, 108vh, 0) rotate(320deg);
+        opacity: 0;
+      }
+    }
+
+    @keyframes flutterWing {
+      0%, 100% {
+        transform: scaleX(1) translateY(0px);
+      }
+      50% {
+        transform: scaleX(0.58) translateY(-6px);
+      }
+    }
+
+    .petal-piece {
+      position: absolute;
+      top: -8vh;
+      animation: driftDown linear infinite;
+    }
+
+    .butterfly-wing {
+      animation: flutterWing 1.2s ease-in-out infinite;
+    }
+
+    /* Reveal animation on scroll */
+    .reveal-card {
+      opacity: 0;
+      transform: translateY(20px);
+      transition: opacity 0.7s ease, transform 0.7s ease;
+    }
+
+    .reveal-card.is-visible {
+      opacity: 1;
+      transform: translateY(0);
+    }
+
+    /* Scratch canvas styling */
+    #scratch-canvas {
+      touch-action: none;
+      cursor: crosshair;
+      border-radius: 1.25rem;
+    }
+
+    /* Custom subtle scrollbar */
+    ::-webkit-scrollbar {
+      width: 5px;
+    }
+    ::-webkit-scrollbar-thumb {
+      background: rgba(47, 102, 157, 0.3);
+      border-radius: 9999px;
+    }
+  </style>
+</head>
+<body>
+  <!-- Floating Petals & Butterflies Ambient Layer -->
+  <div id="floating-layer" class="floating-layer" aria-hidden="true"></div>
+
+  <!-- Toast / Status Notification Banner (replaces alert/confirm) -->
+  <div id="toast-banner" class="fixed top-4 left-1/2 -translate-x-1/2 z-50 px-4 py-2.5 rounded-full bg-[#17365d] text-white text-xs sm:text-sm font-medium shadow-lg opacity-0 pointer-events-none transition-all duration-300 max-w-[90vw] text-center">
+    Saved to calendar!
+  </div>
+
+  <!-- Opening Wax-Seal / "Tap to Open" Cover Screen -->
+  <div id="cover-overlay" role="dialog" aria-label="Wedding Envelope Cover">
+    <div id="cover-container" class="cover-container watercolor-wash">
+      <div class="flap-left" aria-hidden="true"></div>
+      <div class="flap-right" aria-hidden="true"></div>
+
+      <!-- Subtle decorative botanical outline behind seal -->
+      <svg class="absolute inset-0 w-full h-full opacity-25 pointer-events-none" viewBox="0 0 400 800" fill="none">
+        <path d="M50 130 C110 80, 160 120, 130 180 C100 230, 40 190, 50 130 Z" stroke="#17365d" stroke-width="1.2" />
+        <path d="M350 670 C290 720, 240 680, 270 620 C300 570, 360 610, 350 670 Z" stroke="#17365d" stroke-width="1.2" />
+        <path d="M40 720 Q120 640 185 690" stroke="#17365d" stroke-width="1.2" />
+        <path d="M360 80 Q280 160 215 110" stroke="#17365d" stroke-width="1.2" />
+      </svg>
+
+      <div class="relative z-10 flex flex-col items-center gap-4 px-6 text-center">
+        <p class="font-serif-ornate text-xs tracking-[0.28em] uppercase text-[#17365d]/80">
+          Shah Family
+        </p>
+        <h2 id="cover-couple-names" class="font-script text-4xl text-[#17365d] drop-shadow-sm">
+          Tanesha &amp; Nabeeb
+        </h2>
+
+        <button id="open-seal-btn" type="button" class="wax-seal-btn my-1" aria-label="Tap to Open Invitation">
+          <svg class="w-5 h-5 mb-1 opacity-90" viewBox="0 0 24 24" fill="currentColor">
+            <path d="M12 21.35l-1.45-1.32C5.4 15.36 2 12.28 2 8.5 2 5.42 4.42 3 7.5 3c1.74 0 3.41.81 4.5 2.09C13.09 3.81 14.76 3 16.5 3 19.58 3 22 5.42 22 8.5c0 3.78-3.4 6.86-8.55 11.54L12 21.35z" />
+          </svg>
+          <span class="font-serif-ornate text-[11px] font-semibold tracking-[0.18em] leading-tight">
+            TAP TO<br />OPEN
+          </span>
+        </button>
+
+        <p class="text-xs text-[#17365d]/75 font-medium">
+          Break the wax seal to enter
+        </p>
+      </div>
+    </div>
+  </div>
+
+  <!-- Main Mobile Invitation Page -->
+  <main id="invitation-main" class="phone-frame watercolor-wash pb-32">
+    <!-- Top Controls Bar (Music Toggle & Re-seal Button) -->
+    <header class="sticky top-0 z-30 flex items-center justify-between px-4 py-3 bg-[#eef6fd]/85 backdrop-blur-md border-b border-[#c5ddf4]/70">
+      <button id="reopen-cover-btn" type="button" class="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-full text-xs font-medium bg-white/80 text-[#17365d] border border-[#c5ddf4] shadow-sm hover:bg-white transition cursor-pointer">
+        <svg class="w-3.5 h-3.5 text-[#2f669d]" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+          <path d="M3 8l7.89 5.26a2 2 0 002.22 0L21 8M5 19h14a2 2 0 002-2V7a2 2 0 00-2-2H5a2 2 0 00-2 2v10a2 2 0 002 2z" />
+        </svg>
+        <span data-i18n="seal">Envelope</span>
+      </button>
+
+      <button id="music-toggle-btn" type="button" class="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full text-xs font-medium bg-[#17365d] text-white shadow-sm hover:bg-[#224b7d] transition cursor-pointer" aria-pressed="false">
+        <span id="music-icon-wrap" class="flex items-center justify-center">
+          <!-- Sound Off SVG initially -->
+          <svg id="icon-muted" class="w-3.5 h-3.5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+            <path d="M11 5L6 9H2v6h4l5 4V5z" />
+            <line x1="23" y1="9" x2="17" y2="15" />
+            <line x1="17" y1="9" x2="23" y2="15" />
+          </svg>
+          <!-- Sound On SVG when playing -->
+          <svg id="icon-playing" class="w-3.5 h-3.5 hidden" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+            <path d="M11 5L6 9H2v6h4l5 4V5z" />
+            <path d="M15.54 8.46a5 5 0 010 7.07" />
+            <path d="M19.07 4.93a10 10 0 010 14.14" />
+          </svg>
+        </span>
+        <span id="music-label" data-i18n="musicOff">Music: Off</span>
+      </button>
+    </header>
+
+    <!-- Hero / Couple & Welcome Note -->
+    <section class="px-6 pt-7 pb-6 text-center relative">
+      <!-- Botanical corner flourish SVG -->
+      <svg class="w-28 h-10 mx-auto mb-2 text-[#2f669d]/65" viewBox="0 0 140 50" fill="none">
+        <path d="M10 35 Q45 10 70 25 Q95 40 130 15" stroke="currentColor" stroke-width="1.3" stroke-linecap="round" />
+        <circle cx="70" cy="25" r="3" fill="currentColor" />
+        <path d="M35 22 C30 12, 42 10, 44 19" stroke="currentColor" stroke-width="1.2" />
+        <path d="M98 28 C105 38, 93 40, 90 31" stroke="currentColor" stroke-width="1.2" />
+      </svg>
+
+      <!-- Bismillah Header -->
+      <p id="bismillah-header" data-i18n="bismillah" class="font-serif-ornate text-[10px] sm:text-[11px] uppercase tracking-[0.14em] text-[#2f669d] font-semibold mb-2.5">
+        In the Name of Allah the Most Beneficent &amp; the Most Merciful
+      </p>
+
+      <!-- Host & Family Badge -->
+      <div class="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-white/75 border border-[#c7def4] text-[11px] font-semibold text-[#17365d] mb-2">
+        <span data-i18n="familyBadge">Shah Family</span>
+      </div>
+
+      <h2 id="host-name" data-i18n="hostName" class="font-serif-ornate text-base sm:text-lg font-semibold tracking-wide text-[#17365d]">
+        MRS. FAQEER MUHAMMAD (LATE)
+      </h2>
+
+      <p id="welcome-pretitle" data-i18n="honorText" class="text-xs text-[#49698e] font-medium mt-1.5 mb-3 leading-relaxed">
+        requesting the pleasure of your auspicious company at the Wedding Ceremony of their beloved daughter
+      </p>
+
+      <!-- Bride & Groom Names + Parentage -->
+      <div class="my-2">
+        <h1 id="bride-name-display" data-i18n="brideName" class="font-script text-4xl sm:text-5xl text-[#17365d] leading-tight">
+          Tanesha Ali Shah
+        </h1>
+        <p id="bride-parentage" data-i18n="brideParentage" class="font-serif-ornate text-[11px] tracking-[0.14em] uppercase text-[#49698e] mt-0.5">
+          D/O. MUHAMMAD ALI SHAH
+        </p>
+
+        <p data-i18n="withWord" class="font-script text-2xl text-[#2f669d] my-1.5">with</p>
+
+        <h2 id="groom-name-display" data-i18n="groomName" class="font-script text-4xl sm:text-5xl text-[#17365d] leading-tight">
+          Nabeeb Ahmed
+        </h2>
+        <p id="groom-parentage" data-i18n="groomParentage" class="font-serif-ornate text-[11px] tracking-[0.14em] uppercase text-[#49698e] mt-0.5">
+          S/O. NASEER AHMED
+        </p>
+      </div>
+
+      <div class="mt-5 p-4 rounded-2xl bg-white/75 border border-[#cbe0f5] shadow-sm">
+        <p id="welcome-note" class="text-xs sm:text-sm text-[#17365d]/90 leading-relaxed font-medium">
+          INSHA ALLAH ON SUNDAY 20th DECEMBER 2026 — Join us with prayers and warmth as we celebrate this auspicious wedding ceremony.
+        </p>
+      </div>
+
+      <!-- Quick WhatsApp Send Card right under Hero for effortless sharing -->
+      <div class="mt-4 p-3.5 rounded-2xl bg-white/85 border border-[#c5ddf4] shadow-sm flex flex-col gap-2">
+        <div class="flex items-center justify-between text-[11px] text-[#49698e] px-0.5">
+          <span class="font-semibold text-[#17365d]" data-i18n="waQuickTitle">Share Invitation on WhatsApp</span>
+          <span data-i18n="waQuickHint">1-Tap Send</span>
+        </div>
+        <div class="flex gap-2">
+          <button id="hero-whatsapp-btn" type="button" class="flex-1 py-2.5 px-3 rounded-xl bg-[#1b7a43] hover:bg-[#156436] text-white text-xs sm:text-sm font-semibold shadow flex items-center justify-center gap-1.5 transition cursor-pointer">
+            <svg class="w-4 h-4" viewBox="0 0 24 24" fill="currentColor">
+              <path d="M20.52 3.48A11.82 11.82 0 0012.07 0C5.49 0 .14 5.35.14 11.93c0 2.1.55 4.15 1.6 5.96L0 24l6.28-1.65a11.88 11.88 0 005.79 1.47h.01c6.58 0 11.93-5.35 11.93-11.93 0-3.19-1.24-6.19-3.5-8.41zM12.08 21.8h-.01a9.87 9.87 0 01-5.03-1.38l-.36-.21-3.73.98 1-3.64-.24-.37a9.84 9.84 0 01-1.51-5.25c0-5.45 4.44-9.89 9.9-9.89 2.64 0 5.12 1.03 6.99 2.9a9.83 9.83 0 012.89 7c0 5.45-4.44 9.89-9.9 9.89zm5.42-7.41c-.3-.15-1.76-.87-2.03-.97-.27-.1-.47-.15-.67.15-.2.3-.77.97-.95 1.17-.17.2-.35.22-.65.07-.3-.15-1.26-.46-2.4-1.48-.89-.79-1.49-1.77-1.66-2.07-.17-.3-.02-.46.13-.61.13-.13.3-.35.45-.52.15-.17.2-.3.3-.5.1-.2.05-.37-.02-.52-.07-.15-.67-1.61-.92-2.21-.24-.58-.49-.5-.67-.51h-.57c-.2 0-.52.07-.79.37-.27.3-1.04 1.02-1.04 2.48s1.07 2.88 1.22 3.08c.15.2 2.1 3.21 5.09 4.5.71.31 1.27.49 1.7.63.72.23 1.37.2 1.88.12.57-.09 1.76-.72 2.01-1.41.25-.7.25-1.3.17-1.42-.07-.12-.27-.2-.57-.35z" />
+            </svg>
+            <span data-i18n="sendWhatsApp">Send on WhatsApp</span>
+          </button>
+
+          <button id="copy-whatsapp-btn" type="button" class="py-2.5 px-3 rounded-xl bg-[#e7f2fc] hover:bg-[#d8eafb] border border-[#b9d6f2] text-[#17365d] text-xs font-semibold transition cursor-pointer" data-i18n="copyMsgBtn">
+            Copy Text
+          </button>
+        </div>
+      </div>
+
+      <div class="mt-5 flex flex-col items-center gap-1 text-[#49698e]">
+        <span data-i18n="scrollHint" class="text-[11px] uppercase tracking-[0.22em]">Scroll to explore</span>
+        <svg class="w-4 h-4 animate-bounce" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+          <path d="M6 9l6 6 6-6" />
+        </svg>
+      </div>
+    </section>
+
+    <!-- Interactive "Scratch to Reveal" Heart Canvas Section -->
+    <section class="px-5 py-4 reveal-card">
+      <div class="rounded-3xl bg-white/85 border border-[#c6def5] p-5 shadow-md text-center">
+        <div class="flex items-center justify-between mb-2">
+          <span class="text-[11px] uppercase tracking-[0.18em] text-[#49698e] font-semibold" data-i18n="scratchTitle">
+            Scratch to Reveal
+          </span>
+          <button id="reset-scratch-btn" type="button" class="text-[11px] font-medium text-[#2f669d] underline underline-offset-2 cursor-pointer" data-i18n="resetScratch">
+            Reset
+          </button>
+        </div>
+        <p class="text-xs text-[#49698e] mb-4" data-i18n="scratchSub">
+          Rub or drag across the frosted heart to uncover the wedding date
+        </p>
+
+        <!-- Scratch Container -->
+        <div class="relative w-full h-56 rounded-2xl overflow-hidden bg-gradient-to-b from-[#f4f9ff] to-[#e3effb] border border-[#b9d5f0] flex flex-col items-center justify-center select-none">
+          <!-- Underlying Revealed Content -->
+          <div id="revealed-date-box" class="flex flex-col items-center justify-center px-4 text-center z-0">
+            <svg class="w-9 h-9 text-[#3b77b3] mb-1.5" viewBox="0 0 24 24" fill="currentColor">
+              <path d="M12 21.35l-1.45-1.32C5.4 15.36 2 12.28 2 8.5 2 5.42 4.42 3 7.5 3c1.74 0 3.41.81 4.5 2.09C13.09 3.81 14.76 3 16.5 3 19.58 3 22 5.42 22 8.5c0 3.78-3.4 6.86-8.55 11.54L12 21.35z" />
+            </svg>
+            <p class="text-xs uppercase tracking-[0.2em] text-[#49698e] font-medium" data-i18n="inshaAllahLabel">
+              Insha Allah
+            </p>
+            <p id="wedding-date-display" class="font-serif-ornate text-lg sm:text-xl font-semibold text-[#17365d] mt-1">
+              INSHA ALLAH ON SUNDAY 20th DECEMBER 2026
+            </p>
+            <p id="wedding-time-display" data-i18n="baratStartTime" class="text-xs text-[#49698e] mt-0.5">
+              Arrival of Barat • 11:00 AM
+            </p>
+          </div>
+
+          <!-- Top Scratchable Canvas -->
+          <canvas id="scratch-canvas" class="absolute inset-0 w-full h-full z-10"></canvas>
+        </div>
+
+        <!-- Save the Date Action Button -->
+        <button id="save-date-btn" type="button" class="mt-4 w-full py-3 px-4 rounded-2xl bg-[#17365d] hover:bg-[#234d80] active:scale-[0.99] text-white text-sm font-medium shadow-md flex items-center justify-center gap-2 transition cursor-pointer">
+          <svg class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+            <rect x="3" y="4" width="18" height="18" rx="2" ry="2" />
+            <line x1="16" y1="2" x2="16" y2="6" />
+            <line x1="8" y1="2" x2="8" y2="6" />
+            <line x1="3" y1="10" x2="21" y2="10" />
+          </svg>
+          <span data-i18n="saveDateBtn">Save the Date (.ics &amp; Copy)</span>
+        </button>
+      </div>
+    </section>
+
+    <!-- Live "Counting Down to Forever" Countdown -->
+    <section class="px-5 py-4 reveal-card">
+      <div class="rounded-3xl bg-white/80 border border-[#c6def5] p-5 shadow-sm text-center">
+        <h2 class="font-script text-3xl text-[#17365d] mb-1" data-i18n="countdownTitle">
+          Counting Down to Forever
+        </h2>
+        <p class="text-xs text-[#49698e] mb-4" id="countdown-target-text">
+          Until Sunday, 20th December 2026 • 11:00 AM
+        </p>
+
+        <div class="grid grid-cols-4 gap-2">
+          <div class="rounded-2xl bg-[#eef6fd] border border-[#cfe3f7] py-3 px-1">
+            <div id="cd-days" class="font-serif-ornate text-xl sm:text-2xl font-semibold text-[#17365d]">00</div>
+            <div class="text-[10px] uppercase tracking-wider text-[#49698e] mt-0.5" data-i18n="days">Days</div>
+          </div>
+          <div class="rounded-2xl bg-[#eef6fd] border border-[#cfe3f7] py-3 px-1">
+            <div id="cd-hours" class="font-serif-ornate text-xl sm:text-2xl font-semibold text-[#17365d]">00</div>
+            <div class="text-[10px] uppercase tracking-wider text-[#49698e] mt-0.5" data-i18n="hours">Hours</div>
+          </div>
+          <div class="rounded-2xl bg-[#eef6fd] border border-[#cfe3f7] py-3 px-1">
+            <div id="cd-minutes" class="font-serif-ornate text-xl sm:text-2xl font-semibold text-[#17365d]">00</div>
+            <div class="text-[10px] uppercase tracking-wider text-[#49698e] mt-0.5" data-i18n="minutes">Minutes</div>
+          </div>
+          <div class="rounded-2xl bg-[#eef6fd] border border-[#cfe3f7] py-3 px-1">
+            <div id="cd-seconds" class="font-serif-ornate text-xl sm:text-2xl font-semibold text-[#17365d]">00</div>
+            <div class="text-[10px] uppercase tracking-wider text-[#49698e] mt-0.5" data-i18n="seconds">Seconds</div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Photo Gallery Strip / Moments Section -->
+    <section class="px-5 py-4 reveal-card">
+      <div class="rounded-3xl bg-white/80 border border-[#c6def5] p-5 shadow-sm">
+        <div class="flex items-center justify-between mb-3">
+          <h2 class="font-script text-3xl text-[#17365d]" data-i18n="momentsTitle">
+            Cherished Moments
+          </h2>
+          <span class="text-[11px] text-[#49698e]" data-i18n="swipeHint">Swipe →</span>
+        </div>
+
+        <div class="flex gap-3 overflow-x-auto pb-2 snap-x snap-mandatory">
+          <!-- Card 1: Watercolor Floral Moment -->
+          <div class="snap-start shrink-0 w-44 rounded-2xl overflow-hidden bg-[#e7f2fc] border border-[#c7def4]">
+            <div class="h-36 w-full flex items-center justify-center bg-gradient-to-br from-[#d9ecfc] via-[#eef6fe] to-[#bddbfa]">
+              <svg class="w-24 h-24 text-[#2f669d]" viewBox="0 0 120 120" fill="none">
+                <circle cx="60" cy="60" r="38" fill="#ffffff" fill-opacity="0.65" />
+                <path d="M60 26 C68 42, 84 48, 94 60 C84 72, 68 78, 60 94 C52 78, 36 72, 26 60 C36 48, 52 42, 60 26 Z" stroke="currentColor" stroke-width="1.6" fill="#cde3f8" fill-opacity="0.55" />
+                <circle cx="60" cy="60" r="8" fill="#17365d" fill-opacity="0.8" />
+              </svg>
+            </div>
+            <div class="p-2.5 text-center">
+              <p class="text-xs font-medium text-[#17365d]" data-i18n="mom1Title">Shah &amp; Ahmed Families</p>
+              <p class="text-[11px] text-[#49698e]" data-i18n="mom1Sub">United in blessing</p>
+            </div>
+          </div>
+
+          <!-- Card 2: Engagement Rings Moment -->
+          <div class="snap-start shrink-0 w-44 rounded-2xl overflow-hidden bg-[#e7f2fc] border border-[#c7def4]">
+            <div class="h-36 w-full flex items-center justify-center bg-gradient-to-br from-[#cde4fa] via-[#f2f8ff] to-[#b5d4f3]">
+              <svg class="w-24 h-24 text-[#17365d]" viewBox="0 0 120 120" fill="none">
+                <circle cx="48" cy="66" r="22" stroke="currentColor" stroke-width="2.2" />
+                <circle cx="72" cy="66" r="22" stroke="#2f669d" stroke-width="2.2" />
+                <polygon points="48,36 53,43 48,49 43,43" fill="#4b83bc" />
+              </svg>
+            </div>
+            <div class="p-2.5 text-center">
+              <p class="text-xs font-medium text-[#17365d]" data-i18n="mom2Title">Sacred Nikkah</p>
+              <p class="text-[11px] text-[#49698e]" data-i18n="mom2Sub">Two hearts, one vow</p>
+            </div>
+          </div>
+
+          <!-- Card 3: Evening Celebration Moment -->
+          <div class="snap-start shrink-0 w-44 rounded-2xl overflow-hidden bg-[#e7f2fc] border border-[#c7def4]">
+            <div class="h-36 w-full flex items-center justify-center bg-gradient-to-br from-[#d5e9fc] via-[#eff7ff] to-[#c2ddf7]">
+              <svg class="w-24 h-24 text-[#2f669d]" viewBox="0 0 120 120" fill="none">
+                <path d="M24 84 Q60 32 96 84" stroke="currentColor" stroke-width="1.6" />
+                <circle cx="60" cy="42" r="10" fill="#fff" stroke="currentColor" stroke-width="1.5" />
+                <path d="M36 68 L42 62 M84 68 L78 62 M60 22 V16" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" />
+              </svg>
+            </div>
+            <div class="p-2.5 text-center">
+              <p class="text-xs font-medium text-[#17365d]" data-i18n="mom3Title">Rivaj Palace</p>
+              <p class="text-[11px] text-[#49698e]" data-i18n="mom3Sub">20th December 2026</p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Event Programme Timeline (from Wedding Card) -->
+    <section class="px-5 py-4 reveal-card">
+      <div class="rounded-3xl bg-white/80 border border-[#c6def5] p-5 shadow-sm">
+        <h2 class="font-script text-3xl text-[#17365d] text-center mb-4" data-i18n="timelineTitle">
+          Programme
+        </h2>
+
+        <div class="relative pl-6 border-l-2 border-[#a8ccf0] space-y-5">
+          <div class="relative">
+            <span class="w-3 h-3 rounded-full bg-[#2f669d] ring-4 ring-[#dcebfa] absolute -left-[31px] top-1"></span>
+            <p class="text-xs font-semibold text-[#2f669d]">11:00 AM</p>
+            <h3 class="text-sm font-semibold text-[#17365d]" data-i18n="prog1Title">Arrival of Barat</h3>
+            <p class="text-xs text-[#49698e]" data-i18n="prog1Desc">Warm reception of the Barat at Rivaj Palace.</p>
+          </div>
+
+          <div class="relative">
+            <span class="w-3 h-3 rounded-full bg-[#2f669d] ring-4 ring-[#dcebfa] absolute -left-[31px] top-1"></span>
+            <p class="text-xs font-semibold text-[#2f669d]">11:30 AM</p>
+            <h3 class="text-sm font-semibold text-[#17365d]" data-i18n="prog2Title">Nikkah</h3>
+            <p class="text-xs text-[#49698e]" data-i18n="prog2Desc">Sacred Nikkah ceremony &amp; prayers for the couple.</p>
+          </div>
+
+          <div class="relative">
+            <span class="w-3 h-3 rounded-full bg-[#2f669d] ring-4 ring-[#dcebfa] absolute -left-[31px] top-1"></span>
+            <p class="text-xs font-semibold text-[#2f669d]">12:00 PM</p>
+            <h3 class="text-sm font-semibold text-[#17365d]" data-i18n="prog3Title">Lunch</h3>
+            <p class="text-xs text-[#49698e]" data-i18n="prog3Desc">Wedding feast served for all esteemed guests.</p>
+          </div>
+
+          <div class="relative">
+            <span class="w-3 h-3 rounded-full bg-[#2f669d] ring-4 ring-[#dcebfa] absolute -left-[31px] top-1"></span>
+            <p class="text-xs font-semibold text-[#2f669d]">02:00 PM</p>
+            <h3 class="text-sm font-semibold text-[#17365d]" data-i18n="prog4Title">Rukhsati</h3>
+            <p class="text-xs text-[#49698e]" data-i18n="prog4Desc">Fond farewell with heartfelt family blessings.</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Venue Details with Google Maps Link -->
+    <section class="px-5 py-4 reveal-card">
+      <div class="rounded-3xl bg-white/85 border border-[#c6def5] p-5 shadow-sm text-center">
+        <p class="text-[11px] uppercase tracking-[0.2em] text-[#49698e] font-semibold" data-i18n="venueLabel">
+          The Venue
+        </p>
+        <h2 id="venue-name" class="font-serif-ornate text-lg font-semibold text-[#17365d] mt-1">
+          RIVAJ PALACE
+        </h2>
+        <p id="venue-address" class="text-xs sm:text-sm text-[#49698e] mt-1 leading-relaxed">
+          UNIT NO. 09, LATIFABAD, HYDERABAD.
+        </p>
+
+        <a id="google-maps-link" href="https://www.google.com/maps/search/?api=1&query=RIVAJ+PALACE+UNIT+NO+09+LATIFABAD+HYDERABAD" target="_blank" rel="noopener noreferrer" class="mt-4 inline-flex items-center justify-center gap-2 w-full py-2.5 px-4 rounded-2xl bg-[#e7f2fc] hover:bg-[#d8eafb] border border-[#b9d6f2] text-[#17365d] text-xs sm:text-sm font-semibold transition">
+          <svg class="w-4 h-4 text-[#2f669d]" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+            <path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0118 0z" />
+            <circle cx="12" cy="10" r="3" />
+          </svg>
+          <span data-i18n="viewMap">View on Google Maps</span>
+        </a>
+      </div>
+    </section>
+
+    <!-- Awaiting To Welcome & R.S.V.P. Section (exact details from Wedding Card) -->
+    <section class="px-5 py-4 space-y-4 reveal-card">
+      <!-- Awaiting To Welcome -->
+      <div class="rounded-3xl bg-white/80 border border-[#c6def5] p-5 shadow-sm">
+        <h3 class="font-serif-ornate text-sm font-semibold tracking-wider uppercase text-[#17365d] mb-3 text-center" data-i18n="awaitingTitle">
+          Awaiting To Welcome
+        </h3>
+        <ul class="space-y-2 text-xs sm:text-sm text-[#17365d]/90 text-center">
+          <li data-i18n="welcome1" class="py-1 px-3 rounded-xl bg-[#eef6fd]/80">Mr. &amp; Mrs. Badar-ud-Din</li>
+          <li data-i18n="welcome2" class="py-1 px-3 rounded-xl bg-[#eef6fd]/80">Mr. &amp; Mrs. Muhammad Ali</li>
+          <li data-i18n="welcome3" class="py-1 px-3 rounded-xl bg-[#eef6fd]/80">Mr. &amp; Mrs. Shahid Ali</li>
+          <li data-i18n="welcome4" class="py-1 px-3 rounded-xl bg-[#eef6fd]/80">Mr. &amp; Mrs. Jawaid Ali</li>
+          <li data-i18n="welcome5" class="py-1 px-3 rounded-xl bg-[#eef6fd]/80">Mr. &amp; Mrs. Jawaid Ali</li>
+        </ul>
+      </div>
+
+      <!-- R.S.V.P. & Contact Numbers -->
+      <div class="rounded-3xl bg-white/85 border border-[#c6def5] p-5 shadow-sm">
+        <h3 class="font-serif-ornate text-sm font-semibold tracking-wider uppercase text-[#17365d] mb-3 text-center" data-i18n="rsvpTitle">
+          R.S.V.P.
+        </h3>
+        <ul class="space-y-2 text-xs sm:text-sm text-[#17365d]/90 text-center mb-4">
+          <li data-i18n="rsvp1" class="py-1 px-3 rounded-xl bg-[#eef6fd]/80">Mr. &amp; Mrs. Saleem Ahmed</li>
+          <li data-i18n="rsvp2" class="py-1 px-3 rounded-xl bg-[#eef6fd]/80">Mr. M. Hassan Ali</li>
+          <li data-i18n="rsvp3" class="py-1 px-3 rounded-xl bg-[#eef6fd]/80">Mr. M. Hussain Ali</li>
+          <li data-i18n="rsvp4" class="py-1 px-3 rounded-xl bg-[#eef6fd]/80">Mr. M. Haidar Ali</li>
+        </ul>
+
+        <div class="pt-3 border-t border-[#d4e6f7]">
+          <p class="text-[11px] uppercase tracking-[0.18em] text-[#49698e] font-semibold text-center mb-2.5" data-i18n="contactTitle">
+            Contact Numbers (Tap to Call or Copy)
+          </p>
+          <div class="grid grid-cols-1 gap-2">
+            <div class="flex items-center justify-between gap-2 px-3 py-2 rounded-2xl bg-[#eef6fd] border border-[#cde1f6]">
+              <a href="tel:03363631917" class="inline-flex items-center gap-2 text-xs sm:text-sm font-semibold text-[#17365d] hover:text-[#2f669d]">
+                <svg class="w-4 h-4 text-[#2f669d]" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                  <path d="M22 16.92v3a2 2 0 01-2.18 2 19.79 19.79 0 01-8.63-3.07 19.5 19.5 0 01-6-6 19.79 19.79 0 01-3.07-8.67A2 2 0 014.11 2h3a2 2 0 012 1.72 12.84 12.84 0 00.7 2.81 2 2 0 01-.45 2.11L8.09 9.91a16 16 0 006 6l1.27-1.27a2 2 0 012.11-.45 12.84 12.84 0 002.81.7A2 2 0 0122 16.92z" />
+                </svg>
+                <span dir="ltr">0336-3631917</span>
+              </a>
+              <button type="button" data-copy-phone="0336-3631917" class="copy-phone-btn px-2.5 py-1 rounded-xl bg-white hover:bg-[#dcebfa] border border-[#bfd9f2] text-[11px] font-semibold text-[#17365d] cursor-pointer" data-i18n="copyBtn">
+                Copy
+              </button>
+            </div>
+
+            <div class="flex items-center justify-between gap-2 px-3 py-2 rounded-2xl bg-[#eef6fd] border border-[#cde1f6]">
+              <a href="tel:03253652013" class="inline-flex items-center gap-2 text-xs sm:text-sm font-semibold text-[#17365d] hover:text-[#2f669d]">
+                <svg class="w-4 h-4 text-[#2f669d]" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                  <path d="M22 16.92v3a2 2 0 01-2.18 2 19.79 19.79 0 01-8.63-3.07 19.5 19.5 0 01-6-6 19.79 19.79 0 01-3.07-8.67A2 2 0 014.11 2h3a2 2 0 012 1.72 12.84 12.84 0 00.7 2.81 2 2 0 01-.45 2.11L8.09 9.91a16 16 0 006 6l1.27-1.27a2 2 0 012.11-.45 12.84 12.84 0 002.81.7A2 2 0 0122 16.92z" />
+                </svg>
+                <span dir="ltr">0325-3652013</span>
+              </a>
+              <button type="button" data-copy-phone="0325-3652013" class="copy-phone-btn px-2.5 py-1 rounded-xl bg-white hover:bg-[#dcebfa] border border-[#bfd9f2] text-[11px] font-semibold text-[#17365d] cursor-pointer" data-i18n="copyBtn">
+                Copy
+              </button>
+            </div>
+
+            <div class="flex items-center justify-between gap-2 px-3 py-2 rounded-2xl bg-[#eef6fd] border border-[#cde1f6]">
+              <a href="tel:03130336504" class="inline-flex items-center gap-2 text-xs sm:text-sm font-semibold text-[#17365d] hover:text-[#2f669d]">
+                <svg class="w-4 h-4 text-[#2f669d]" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                  <path d="M22 16.92v3a2 2 0 01-2.18 2 19.79 19.79 0 01-8.63-3.07 19.5 19.5 0 01-6-6 19.79 19.79 0 01-3.07-8.67A2 2 0 014.11 2h3a2 2 0 012 1.72 12.84 12.84 0 00.7 2.81 2 2 0 01-.45 2.11L8.09 9.91a16 16 0 006 6l1.27-1.27a2 2 0 012.11-.45 12.84 12.84 0 002.81.7A2 2 0 0122 16.92z" />
+                </svg>
+                <span dir="ltr">0313-0336504</span>
+              </a>
+              <button type="button" data-copy-phone="0313-0336504" class="copy-phone-btn px-2.5 py-1 rounded-xl bg-white hover:bg-[#dcebfa] border border-[#bfd9f2] text-[11px] font-semibold text-[#17365d] cursor-pointer" data-i18n="copyBtn">
+                Copy
+              </button>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Footer Sign-off & Printer Credit -->
+    <footer class="px-6 pt-4 pb-6 text-center">
+      <p class="font-script text-3xl text-[#17365d]" data-i18n="footerTagline">We can’t wait to celebrate with you</p>
+      <p id="footer-names" class="text-xs uppercase tracking-[0.22em] text-[#49698e] mt-1">
+        Tanesha Ali Shah &amp; Nabeeb Ahmed
+      </p>
+      <p class="text-[11px] text-[#49698e]/80 mt-4 pt-3 border-t border-[#cbe0f5]">
+        Hassan Nadeem Printers Hyd. <span dir="ltr">0333-2712773</span>
+      </p>
+    </footer>
+  </main>
+
+  <!-- Bottom Floating Bar: Language Toggle ("Urdu" / "English"), WhatsApp Share & "Use This Design" -->
+  <nav class="fixed bottom-4 left-1/2 -translate-x-1/2 z-40 w-[94%] max-w-[412px] rounded-2xl bg-[#17365d]/95 backdrop-blur-md text-white p-2 shadow-2xl border border-white/15 flex items-center justify-between gap-1.5" aria-label="Card Controls">
+    <button id="lang-toggle-btn" type="button" class="py-2.5 px-2.5 rounded-xl bg-white/10 hover:bg-white/20 text-xs font-medium flex items-center justify-center gap-1 transition cursor-pointer shrink-0">
+      <svg class="w-4 h-4 text-[#9ec7f0]" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+        <circle cx="12" cy="12" r="10" />
+        <line x1="2" y1="12" x2="22" y2="12" />
+        <path d="M12 2a15.3 15.3 0 014 10 15.3 15.3 0 01-4 10 15.3 15.3 0 01-4-10 15.3 15.3 0 014-10z" />
+      </svg>
+      <span id="lang-btn-label">Urdu</span>
+    </button>
+
+    <button id="bar-whatsapp-btn" type="button" class="flex-1 py-2.5 px-2.5 rounded-xl bg-[#1b7a43] hover:bg-[#156436] text-white text-xs font-semibold flex items-center justify-center gap-1.5 shadow transition cursor-pointer">
+      <svg class="w-4 h-4 shrink-0" viewBox="0 0 24 24" fill="currentColor">
+        <path d="M20.52 3.48A11.82 11.82 0 0012.07 0C5.49 0 .14 5.35.14 11.93c0 2.1.55 4.15 1.6 5.96L0 24l6.28-1.65a11.88 11.88 0 005.79 1.47h.01c6.58 0 11.93-5.35 11.93-11.93 0-3.19-1.24-6.19-3.5-8.41zM12.08 21.8h-.01a9.87 9.87 0 01-5.03-1.38l-.36-.21-3.73.98 1-3.64-.24-.37a9.84 9.84 0 01-1.51-5.25c0-5.45 4.44-9.89 9.9-9.89 2.64 0 5.12 1.03 6.99 2.9a9.83 9.83 0 012.89 7c0 5.45-4.44 9.89-9.9 9.89zm5.42-7.41c-.3-.15-1.76-.87-2.03-.97-.27-.1-.47-.15-.67.15-.2.3-.77.97-.95 1.17-.17.2-.35.22-.65.07-.3-.15-1.26-.46-2.4-1.48-.89-.79-1.49-1.77-1.66-2.07-.17-.3-.02-.46.13-.61.13-.13.3-.35.45-.52.15-.17.2-.3.3-.5.1-.2.05-.37-.02-.52-.07-.15-.67-1.61-.92-2.21-.24-.58-.49-.5-.67-.51h-.57c-.2 0-.52.07-.79.37-.27.3-1.04 1.02-1.04 2.48s1.07 2.88 1.22 3.08c.15.2 2.1 3.21 5.09 4.5.71.31 1.27.49 1.7.63.72.23 1.37.2 1.88.12.57-.09 1.76-.72 2.01-1.41.25-.7.25-1.3.17-1.42-.07-.12-.27-.2-.57-.35z" />
+      </svg>
+      <span data-i18n="waShort">WhatsApp</span>
+    </button>
+
+    <button id="customize-btn" type="button" class="flex-1 py-2.5 px-2.5 rounded-xl bg-[#6aa6e2] hover:bg-[#7cb3ea] text-[#0f2744] text-xs font-semibold flex items-center justify-center gap-1 shadow transition cursor-pointer">
+      <svg class="w-4 h-4 shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+        <path d="M12 20h9" />
+        <path d="M16.5 3.5a2.121 2.121 0 013 3L7 19l-4 1 1-4L16.5 3.5z" />
+      </svg>
+      <span data-i18n="useDesign">Use Design</span>
+    </button>
+  </nav>
+
+  <!-- Live Customization Modal ("Use This Design") -->
+  <div id="customize-modal" class="fixed inset-0 z-50 hidden items-end sm:items-center justify-center bg-[#0d223b]/60 backdrop-blur-xs p-0 sm:p-4" role="dialog" aria-modal="true" aria-labelledby="modal-title">
+    <div class="w-full max-w-[430px] rounded-t-3xl sm:rounded-3xl bg-[#f7fbff] text-[#17365d] p-6 shadow-2xl border border-[#c8e0f6] max-h-[90dvh] overflow-y-auto">
+      <div class="flex items-center justify-between mb-4">
+        <h2 id="modal-title" class="font-serif-ornate text-base font-semibold tracking-wide">
+          Customize Your Invitation
+        </h2>
+        <button id="close-modal-btn" type="button" class="w-8 h-8 rounded-full bg-[#e3effb] hover:bg-[#d2e5f8] flex items-center justify-center text-[#17365d] cursor-pointer" aria-label="Close Customizer">
+          ✕
+        </button>
+      </div>
+
+      <form id="customize-form" class="space-y-3.5 text-left">
+        <div>
+          <label for="input-couple" class="block text-xs font-semibold text-[#49698e] mb-1">Couple Names</label>
+          <input id="input-couple" type="text" required class="w-full px-3.5 py-2 rounded-xl bg-white border border-[#bfd9f2] text-sm focus:outline-none focus:ring-2 focus:ring-[#4b83bc]" />
+        </div>
+
+        <div class="grid grid-cols-2 gap-2.5">
+          <div>
+            <label for="input-date" class="block text-xs font-semibold text-[#49698e] mb-1">Wedding Date</label>
+            <input id="input-date" type="text" required class="w-full px-3 py-2 rounded-xl bg-white border border-[#bfd9f2] text-sm focus:outline-none focus:ring-2 focus:ring-[#4b83bc]" />
+          </div>
+          <div>
+            <label for="input-iso-date" class="block text-xs font-semibold text-[#49698e] mb-1">Countdown Date</label>
+            <input id="input-iso-date" type="date" required class="w-full px-3 py-2 rounded-xl bg-white border border-[#bfd9f2] text-sm focus:outline-none focus:ring-2 focus:ring-[#4b83bc]" />
+          </div>
+        </div>
+
+        <div>
+          <label for="input-venue" class="block text-xs font-semibold text-[#49698e] mb-1">Venue Name</label>
+          <input id="input-venue" type="text" required class="w-full px-3.5 py-2 rounded-xl bg-white border border-[#bfd9f2] text-sm focus:outline-none focus:ring-2 focus:ring-[#4b83bc]" />
+        </div>
+
+        <div>
+          <label for="input-address" class="block text-xs font-semibold text-[#49698e] mb-1">Venue Address</label>
+          <input id="input-address" type="text" required class="w-full px-3.5 py-2 rounded-xl bg-white border border-[#bfd9f2] text-sm focus:outline-none focus:ring-2 focus:ring-[#4b83bc]" />
+        </div>
+
+        <div>
+          <label for="input-note" class="block text-xs font-semibold text-[#49698e] mb-1">Welcome Note</label>
+          <textarea id="input-note" rows="3" required class="w-full px-3.5 py-2 rounded-xl bg-white border border-[#bfd9f2] text-sm focus:outline-none focus:ring-2 focus:ring-[#4b83bc]"></textarea>
+        </div>
+
+        <div class="pt-2 flex gap-2.5">
+          <button type="button" id="reset-defaults-btn" class="px-4 py-2.5 rounded-xl bg-[#e4effa] hover:bg-[#d4e6f8] text-xs font-semibold text-[#17365d] cursor-pointer">
+            Reset
+          </button>
+          <button type="submit" class="flex-1 py-2.5 px-4 rounded-xl bg-[#17365d] hover:bg-[#224b7d] text-white text-xs sm:text-sm font-semibold shadow cursor-pointer">
+            Apply Changes Live
+          </button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <script>
+    (function () {
+      'use strict';
+
+      // Default card configuration state matching the uploaded wedding card
+      const DEFAULT_STATE = {
+        couple: 'Tanesha Ali Shah & Nabeeb Ahmed',
+        shortCouple: 'Tanesha & Nabeeb',
+        weddingDateText: 'INSHA ALLAH ON SUNDAY 20th DECEMBER 2026',
+        countdownIso: '2026-12-20T11:00:00',
+        venueName: 'RIVAJ PALACE',
+        venueAddress: 'UNIT NO. 09, LATIFABAD, HYDERABAD.',
+        welcomeNote:
+          'INSHA ALLAH ON SUNDAY 20th DECEMBER 2026 — Join us with prayers and warmth as we celebrate this auspicious wedding ceremony.',
+        lang: 'en'
+      };
+
+      const state = { ...DEFAULT_STATE };
+
+      // Complete bilingual dictionary (English & Urdu Nastaliq) for all sections
+      const TRANSLATIONS = {
+        en: {
+          musicOff: 'Music: Off',
+          musicOn: 'Music: On',
+          seal: 'Envelope',
+          bismillah: 'In the Name of Allah the Most Beneficent & the Most Merciful',
+          familyBadge: 'Shah Family',
+          hostName: 'MRS. FAQEER MUHAMMAD (LATE)',
+          honorText: 'requesting the pleasure of your auspicious company at the Wedding Ceremony of their beloved daughter',
+          brideName: 'Tanesha Ali Shah',
+          brideParentage: 'D/O. MUHAMMAD ALI SHAH',
+          withWord: 'with',
+          groomName: 'Nabeeb Ahmed',
+          groomParentage: 'S/O. NASEER AHMED',
+          waQuickTitle: 'Share Invitation on WhatsApp',
+          waQuickHint: '1-Tap Send',
+          sendWhatsApp: 'Send on WhatsApp',
+          copyMsgBtn: 'Copy Text',
+          waShort: 'WhatsApp',
+          scrollHint: 'Scroll to explore',
+          scratchTitle: 'Scratch to Reveal',
+          resetScratch: 'Reset',
+          scratchSub: 'Rub or drag across the frosted heart to uncover the wedding date',
+          inshaAllahLabel: 'Insha Allah',
+          baratStartTime: 'Arrival of Barat • 11:00 AM',
+          saveDateBtn: 'Save the Date (.ics & Copy)',
+          countdownTitle: 'Counting Down to Forever',
+          days: 'Days',
+          hours: 'Hours',
+          minutes: 'Minutes',
+          seconds: 'Seconds',
+          momentsTitle: 'Cherished Moments',
+          swipeHint: 'Swipe →',
+          mom1Title: 'Shah & Ahmed Families',
+          mom1Sub: 'United in blessing',
+          mom2Title: 'Sacred Nikkah',
+          mom2Sub: 'Two hearts, one vow',
+          mom3Title: 'Rivaj Palace',
+          mom3Sub: '20th December 2026',
+          timelineTitle: 'Programme',
+          prog1Title: 'Arrival of Barat',
+          prog1Desc: 'Warm reception of the Barat at Rivaj Palace.',
+          prog2Title: 'Nikkah',
+          prog2Desc: 'Sacred Nikkah ceremony & prayers for the couple.',
+          prog3Title: 'Lunch',
+          prog3Desc: 'Wedding feast served for all esteemed guests.',
+          prog4Title: 'Rukhsati',
+          prog4Desc: 'Fond farewell with heartfelt family blessings.',
+          venueLabel: 'The Venue',
+          viewMap: 'View on Google Maps',
+          awaitingTitle: 'Awaiting To Welcome',
+          welcome1: 'Mr. & Mrs. Badar-ud-Din',
+          welcome2: 'Mr. & Mrs. Muhammad Ali',
+          welcome3: 'Mr. & Mrs. Shahid Ali',
+          welcome4: 'Mr. & Mrs. Jawaid Ali',
+          welcome5: 'Mr. & Mrs. Jawaid Ali',
+          rsvpTitle: 'R.S.V.P.',
+          rsvp1: 'Mr. & Mrs. Saleem Ahmed',
+          rsvp2: 'Mr. M. Hassan Ali',
+          rsvp3: 'Mr. M. Hussain Ali',
+          rsvp4: 'Mr. M. Haidar Ali',
+          contactTitle: 'Contact Numbers (Tap to Call or Copy)',
+          copyBtn: 'Copy',
+          footerTagline: 'We can’t wait to celebrate with you',
+          useDesign: 'Use Design',
+          langToggleLabel: 'Urdu',
+          welcomeNoteText:
+            'ان شاء اللہ بروز اتوار 20 دسمبر 2026 کو اس پُرمسرت اور بابرکت تقریبِ شادی میں آپ کی شرکت ہمارے لیے باعثِ مسرت ہوگی۔',
+          venueNameText: 'رواج پیلس',
+          venueAddressText: 'یونٹ نمبر 09، لطیف آباد، حیدرآباد',
+          weddingDateDisplay: 'ان شاء اللہ اتوار 20 دسمبر 2026',
+          countdownUntil: 'اتوار 20 دسمبر 2026 • صبح 11:00 بجے تک'
+        },
+        ur: {
+          musicOff: 'موسیقی: بند',
+          musicOn: 'موسیقی: آن',
+          seal: 'لفافہ',
+          bismillah: 'بِسْمِ اللّٰهِ الرَّحْمٰنِ الرَّحِيْمِ',
+          familyBadge: 'شاہ فیملی',
+          hostName: 'مسز فقیر محمد (مرحومہ)',
+          honorText: 'اپنی عزیزہ کی تقریبِ شادی میں آپ کی پُرخلوص شرکت کی متمنی ہیں',
+          brideName: 'تنیشا علی شاہ',
+          brideParentage: 'دخترِ محمد علی شاہ',
+          withWord: 'ہمراہ',
+          groomName: 'نبیب احمد',
+          groomParentage: 'فرزندِ نصیر احمد',
+          waQuickTitle: 'واٹس ایپ پر دعوت نامہ بھیجیں',
+          waQuickHint: 'فوری شیئر',
+          sendWhatsApp: 'واٹس ایپ پر بھیجیں',
+          copyMsgBtn: 'پیغام کاپی کریں',
+          waShort: 'واٹس ایپ',
+          scrollHint: 'مزید دیکھنے کے لیے اسکرول کریں',
+          scratchTitle: 'تاریخ دیکھنے کے لیے اسکریچ کریں',
+          resetScratch: 'دوبارہ',
+          scratchSub: 'ان شاء اللہ شادی کی تاریخ دیکھنے کے لیے دل پر انگلی پھیریں',
+          inshaAllahLabel: 'ان شاء اللہ',
+          baratStartTime: 'آمدِ بارات • صبح 11:00 بجے',
+          saveDateBtn: 'تاریخ محفوظ کریں (.ics اور کاپی)',
+          countdownTitle: 'ہمیشہ کے سفر کا آغاز',
+          days: 'دن',
+          hours: 'گھنٹے',
+          minutes: 'منٹ',
+          seconds: 'سیکنڈ',
+          momentsTitle: 'یادگار لمحات',
+          swipeHint: 'سوائپ کریں ←',
+          mom1Title: 'شاہ اور احمد فیملیز',
+          mom1Sub: 'دعاؤں کا رشتہ',
+          mom2Title: 'بابرکت نکاح',
+          mom2Sub: 'نئے سفر کا آغاز',
+          mom3Title: 'رواج پیلس',
+          mom3Sub: '20 دسمبر 2026',
+          timelineTitle: 'پروگرام',
+          prog1Title: 'آمدِ بارات',
+          prog1Desc: 'رواج پیلس میں بارات کا پُرتپاک استقبال۔',
+          prog2Title: 'نکاح',
+          prog2Desc: 'بابرکت نکاح کی تقریب اور دعا۔',
+          prog3Title: 'ظہرانہ (لنچ)',
+          prog3Desc: 'معزز مہمانوں کے لیے پرتکلف ظہرانہ۔',
+          prog4Title: 'رخصتی',
+          prog4Desc: 'دعاؤں کے سائے میں رخصتی۔',
+          venueLabel: 'مقامِ تقریب',
+          viewMap: 'گوگل میپس پر دیکھیں',
+          awaitingTitle: 'منتظرِ استقبال',
+          welcome1: 'مسٹر اینڈ مسز بدر الدین',
+          welcome2: 'مسٹر اینڈ مسز محمد علی',
+          welcome3: 'مسٹر اینڈ مسز شاہد علی',
+          welcome4: 'مسٹر اینڈ مسز جاوید علی',
+          welcome5: 'مسٹر اینڈ مسز جاوید علی',
+          rsvpTitle: 'آر ایس وی پی (R.S.V.P.)',
+          rsvp1: 'مسٹر اینڈ مسز سلیم احمد',
+          rsvp2: 'مسٹر ایم حسن علی',
+          rsvp3: 'مسٹر ایم حسین علی',
+          rsvp4: 'مسٹر ایم حیدر علی',
+          contactTitle: 'رابطہ نمبرز (کال یا کاپی کریں)',
+          copyBtn: 'کاپی',
+          footerTagline: 'ہم آپ کے ساتھ اس خوشی میں شریک ہونے کے منتظر ہیں',
+          useDesign: 'ڈیزائن بدلیں',
+          langToggleLabel: 'English',
+          welcomeNoteText:
+            'ان شاء اللہ بروز اتوار 20 دسمبر 2026 کو اس پُرمسرت اور بابرکت تقریبِ شادی میں آپ کی شرکت ہمارے لیے باعثِ مسرت ہوگی۔',
+          venueNameText: 'رواج پیلس',
+          venueAddressText: 'یونٹ نمبر 09، لطیف آباد، حیدرآباد',
+          weddingDateDisplay: 'ان شاء اللہ اتوار 20 دسمبر 2026',
+          countdownUntil: 'اتوار 20 دسمبر 2026 • صبح 11:00 بجے تک'
+        }
+      };
+
+      // DOM element references
+      const coverOverlay = document.getElementById('cover-overlay');
+      const coverContainer = document.getElementById('cover-container');
+      const openSealBtn = document.getElementById('open-seal-btn');
+      const reopenCoverBtn = document.getElementById('reopen-cover-btn');
+      const musicToggleBtn = document.getElementById('music-toggle-btn');
+      const iconMuted = document.getElementById('icon-muted');
+      const iconPlaying = document.getElementById('icon-playing');
+      const toastBanner = document.getElementById('toast-banner');
+
+      // Toast notification helper (strictly avoids alert/confirm)
+      let toastTimer = null;
+      function showToast(message) {
+        if (!toastBanner) return;
+        toastBanner.textContent = message;
+        toastBanner.classList.remove('opacity-0', 'pointer-events-none');
+        toastBanner.classList.add('opacity-100');
+        clearTimeout(toastTimer);
+        toastTimer = setTimeout(() => {
+          toastBanner.classList.remove('opacity-100');
+          toastBanner.classList.add('opacity-0', 'pointer-events-none');
+        }, 2800);
+      }
+
+      // Clipboard helper compatible with embedded & mobile webviews
+      function copyTextToClipboard(text) {
+        try {
+          const tempInput = document.createElement('textarea');
+          tempInput.value = text;
+          tempInput.setAttribute('readonly', '');
+          tempInput.style.position = 'fixed';
+          tempInput.style.opacity = '0';
+          document.body.appendChild(tempInput);
+          tempInput.select();
+          document.execCommand('copy');
+          document.body.removeChild(tempInput);
+          return true;
+        } catch (_) {
+          return false;
+        }
+      }
+
+      // Build formatted WhatsApp invitation message
+      function buildWhatsAppMessage() {
+        const pageUrl =
+          window.location && /^https?:\/\//i.test(window.location.href)
+            ? window.location.href
+            : '[Paste your hosted card link here]';
+
+        return [
+          'Bismillah-ir-Rahman-ir-Rahim',
+          'Shah Family — MRS. FAQEER MUHAMMAD (LATE)',
+          '',
+          'Wedding Ceremony of:',
+          'Tanesha Ali Shah (D/O. Muhammad Ali Shah)',
+          'with',
+          'Nabeeb Ahmed (S/O. Naseer Ahmed)',
+          '',
+          state.weddingDateText,
+          'Venue: RIVAJ PALACE, UNIT NO. 09, LATIFABAD, HYDERABAD.',
+          '',
+          'Programme:',
+          '• 11:00 AM: Arrival of Barat',
+          '• 11:30 AM: Nikkah',
+          '• 12:00 PM: Lunch',
+          '• 02:00 PM: Rukhsati',
+          '',
+          'R.S.V.P.: 0336-3631917, 0325-3652013, 0313-0336504',
+          `Invitation Link: ${pageUrl}`
+        ].join('\n');
+      }
+
+      function shareOnWhatsApp() {
+        const msg = buildWhatsAppMessage();
+        copyTextToClipboard(msg);
+        const waUrl = `https://wa.me/?text=${encodeURIComponent(msg)}`;
+        try {
+          window.open(waUrl, '_blank', 'noopener,noreferrer');
+        } catch (_) {
+          window.location.href = waUrl;
+        }
+        showToast(state.lang === 'ur' ? 'واٹس ایپ پیغام تیار اور کاپی ہو گیا!' : 'WhatsApp message ready & copied!');
+      }
+
+      document.getElementById('hero-whatsapp-btn').addEventListener('click', shareOnWhatsApp);
+      document.getElementById('bar-whatsapp-btn').addEventListener('click', shareOnWhatsApp);
+
+      document.getElementById('copy-whatsapp-btn').addEventListener('click', () => {
+        const msg = buildWhatsAppMessage();
+        copyTextToClipboard(msg);
+        showToast(state.lang === 'ur' ? 'دعوت نامہ کاپی ہو گیا!' : 'WhatsApp invitation text copied!');
+      });
+
+      // Subtle WebAudio ambient chime generator (zero external audio URLs)
+      let audioCtx = null;
+      let musicInterval = null;
+      let isMusicPlaying = false;
+
+      function playGentleChord() {
+        try {
+          if (!audioCtx) {
+            const AudioContextClass = window.AudioContext || window.webkitAudioContext;
+            audioCtx = new AudioContextClass();
+          }
+          if (audioCtx.state === 'suspended') {
+            audioCtx.resume();
+          }
+
+          // Soft major-9th harmonic notes (D4, F#4, A4, C#5, E5)
+          const freqs = [293.66, 369.99, 440.0, 554.37, 659.25];
+          const noteFreq = freqs[Math.floor(Math.random() * freqs.length)];
+          const now = audioCtx.currentTime;
+
+          const osc = audioCtx.createOscillator();
+          const gain = audioCtx.createGain();
+          osc.type = 'sine';
+          osc.frequency.setValueAtTime(noteFreq, now);
+
+          gain.gain.setValueAtTime(0.0001, now);
+          gain.gain.exponentialRampToValueAtTime(0.035, now + 0.35);
+          gain.gain.exponentialRampToValueAtTime(0.0001, now + 2.6);
+
+          osc.connect(gain);
+          gain.connect(audioCtx.destination);
+          osc.start(now);
+          osc.stop(now + 2.7);
+        } catch (err) {
+          // Gracefully handle restricted audio environments
+        }
+      }
+
+      function setMusicState(play) {
+        isMusicPlaying = play;
+        musicToggleBtn.setAttribute('aria-pressed', String(play));
+        iconMuted.classList.toggle('hidden', play);
+        iconPlaying.classList.toggle('hidden', !play);
+
+        const dict = TRANSLATIONS[state.lang] || TRANSLATIONS.en;
+        document.getElementById('music-label').textContent = play ? dict.musicOn : dict.musicOff;
+
+        clearInterval(musicInterval);
+        if (play) {
+          playGentleChord();
+          musicInterval = setInterval(playGentleChord, 1650);
+        }
+      }
+
+      musicToggleBtn.addEventListener('click', () => {
+        setMusicState(!isMusicPlaying);
+      });
+
+      // Envelope open & re-seal transitions
+      function openEnvelope() {
+        coverContainer.classList.add('opening-active');
+        if (!isMusicPlaying) {
+          setMusicState(true);
+        }
+        setTimeout(() => {
+          coverOverlay.classList.add('hidden-cover');
+        }, 780);
+      }
+
+      function sealEnvelope() {
+        coverOverlay.classList.remove('hidden-cover');
+        requestAnimationFrame(() => {
+          coverContainer.classList.remove('opening-active');
+        });
+      }
+
+      openSealBtn.addEventListener('click', openEnvelope);
+      reopenCoverBtn.addEventListener('click', sealEnvelope);
+
+      // Floating butterflies and sky-blue petals generator
+      function spawnFloatingElements() {
+        const layer = document.getElementById('floating-layer');
+        if (!layer) return;
+        layer.innerHTML = '';
+
+        const count = 14;
+        for (let i = 0; i < count; i++) {
+          const wrapper = document.createElement('div');
+          wrapper.className = 'petal-piece';
+          const leftPct = Math.random() * 94;
+          const duration = 9 + Math.random() * 8;
+          const delay = -(Math.random() * duration);
+
+          wrapper.style.left = `${leftPct}%`;
+          wrapper.style.animationDuration = `${duration}s`;
+          wrapper.style.animationDelay = `${delay}s`;
+
+          if (i % 4 === 0) {
+            // Delicate butterfly SVG
+            wrapper.innerHTML = `
+              <svg class="w-6 h-6 butterfly-wing text-[#4a85bf]/70" viewBox="0 0 32 32" fill="currentColor">
+                <path d="M15 16 C10 6, 2 8, 5 16 C7 20, 12 19, 15 17 Z" />
+                <path d="M17 16 C22 6, 30 8, 27 16 C25 20, 20 19, 17 17 Z" />
+                <path d="M15 17 C11 19, 8 25, 12 26 C14 26, 15 22, 15 18 Z" />
+                <path d="M17 17 C21 19, 24 25, 20 26 C18 26, 17 22, 17 18 Z" />
+              </svg>
+            `;
+          } else {
+            // Soft sky-blue watercolor petal SVG
+            wrapper.innerHTML = `
+              <svg class="w-4 h-4 text-[#6ba5de]/65" viewBox="0 0 24 24" fill="currentColor">
+                <path d="M12 2 C17 7, 19 13, 12 22 C5 13, 7 7, 12 2 Z" />
+              </svg>
+            `;
+          }
+          layer.appendChild(wrapper);
+        }
+      }
+
+      // Interactive "Scratch to Reveal" heart/card canvas
+      const scratchCanvas = document.getElementById('scratch-canvas');
+      const scratchCtx = scratchCanvas.getContext('2d');
+      let isScratching = false;
+
+      function drawHeartMaskPath(ctx, cx, cy, size) {
+        ctx.beginPath();
+        const topCurveHeight = size * 0.3;
+        ctx.moveTo(cx, cy + topCurveHeight);
+        ctx.bezierCurveTo(cx, cy, cx - size / 2, cy, cx - size / 2, cy + topCurveHeight);
+        ctx.bezierCurveTo(
+          cx - size / 2,
+          cy + (size + topCurveHeight) / 2,
+          cx,
+          cy + (size + topCurveHeight) / 1.25,
+          cx,
+          cy + size
+        );
+        ctx.bezierCurveTo(
+          cx,
+          cy + (size + topCurveHeight) / 1.25,
+          cx + size / 2,
+          cy + (size + topCurveHeight) / 2,
+          cx + size / 2,
+          cy + topCurveHeight
+        );
+        ctx.bezierCurveTo(cx + size / 2, cy, cx, cy, cx, cy + topCurveHeight);
+        ctx.closePath();
+      }
+
+      function initScratchCanvas() {
+        try {
+          const rect = scratchCanvas.parentElement.getBoundingClientRect();
+          const dpr = Math.min(window.devicePixelRatio || 1, 2);
+          scratchCanvas.width = Math.max(1, Math.floor(rect.width * dpr));
+          scratchCanvas.height = Math.max(1, Math.floor(rect.height * dpr));
+          scratchCtx.setTransform(dpr, 0, 0, dpr, 0, 0);
+
+          const w = rect.width;
+          const h = rect.height;
+
+          scratchCtx.globalCompositeOperation = 'source-over';
+          scratchCtx.clearRect(0, 0, w, h);
+
+          // Soft sky-blue frosted foil background
+          const bgGrad = scratchCtx.createLinearGradient(0, 0, w, h);
+          bgGrad.addColorStop(0, '#c7e1f8');
+          bgGrad.addColorStop(1, '#9cc5ec');
+          scratchCtx.fillStyle = bgGrad;
+          scratchCtx.fillRect(0, 0, w, h);
+
+          // Centered scratchable heart shape
+          const heartSize = Math.min(w * 0.56, h * 0.76);
+          const cx = w / 2;
+          const cy = h / 2 - heartSize * 0.52;
+
+          drawHeartMaskPath(scratchCtx, cx, cy, heartSize);
+          const heartGrad = scratchCtx.createRadialGradient(
+            cx - heartSize * 0.15,
+            cy + heartSize * 0.25,
+            8,
+            cx,
+            cy + heartSize * 0.5,
+            heartSize * 0.75
+          );
+          heartGrad.addColorStop(0, '#5e9ad4');
+          heartGrad.addColorStop(0.65, '#3a74ae');
+          heartGrad.addColorStop(1, '#265382');
+          scratchCtx.fillStyle = heartGrad;
+          scratchCtx.fill();
+
+          scratchCtx.lineWidth = 2.5;
+          scratchCtx.strokeStyle = 'rgba(255, 255, 255, 0.75)';
+          scratchCtx.stroke();
+
+          // Heart label
+          scratchCtx.fillStyle = '#ffffff';
+          scratchCtx.font = '600 12px Inter, sans-serif';
+          scratchCtx.textAlign = 'center';
+          scratchCtx.fillText('SCRATCH ♥', cx, cy + heartSize * 0.56);
+        } catch (err) {
+          // Fallback safely if canvas sizing fails
+        }
+      }
+
+      function getScratchPoint(e) {
+        const rect = scratchCanvas.getBoundingClientRect();
+        const clientX = e.touches && e.touches[0] ? e.touches[0].clientX : e.clientX;
+        const clientY = e.touches && e.touches[0] ? e.touches[0].clientY : e.clientY;
+        return {
+          x: clientX - rect.left,
+          y: clientY - rect.top
+        };
+      }
+
+      function scratchAt(e) {
+        if (!isScratching) return;
+        const pt = getScratchPoint(e);
+        scratchCtx.save();
+        scratchCtx.globalCompositeOperation = 'destination-out';
+        scratchCtx.beginPath();
+        scratchCtx.arc(pt.x, pt.y, 22, 0, Math.PI * 2);
+        scratchCtx.fill();
+        scratchCtx.restore();
+      }
+
+      scratchCanvas.addEventListener('pointerdown', (e) => {
+        isScratching = true;
+        scratchCanvas.setPointerCapture(e.pointerId);
+        scratchAt(e);
+      });
+
+      scratchCanvas.addEventListener('pointermove', (e) => {
+        if (isScratching) {
+          scratchAt(e);
+        }
+      });
+
+      function stopScratch(e) {
+        if (isScratching) {
+          isScratching = false;
+          try {
+            if (e && e.pointerId !== undefined) {
+              scratchCanvas.releasePointerCapture(e.pointerId);
+            }
+          } catch (_) {}
+        }
+      }
+
+      scratchCanvas.addEventListener('pointerup', stopScratch);
+      scratchCanvas.addEventListener('pointercancel', stopScratch);
+
+      document.getElementById('reset-scratch-btn').addEventListener('click', () => {
+        initScratchCanvas();
+        showToast('Scratch heart reset');
+      });
+
+      // Save the Date (.ics download + clipboard copy)
+      document.getElementById('save-date-btn').addEventListener('click', () => {
+        const summary = `Wedding of ${state.couple}`;
+        const location = `${state.venueName}, ${state.venueAddress}`;
+        const dateClean = (state.countdownIso || '2026-12-20').slice(0, 10).replace(/-/g, '');
+        const icsContent = [
+          'BEGIN:VCALENDAR',
+          'VERSION:2.0',
+          'PRODID:-//Wedding Invitation//EN',
+          'BEGIN:VEVENT',
+          `DTSTART:${dateClean}T110000`,
+          `DTEND:${dateClean}T143000`,
+          `SUMMARY:${summary}`,
+          `LOCATION:${location}`,
+          `DESCRIPTION:${state.welcomeNote}`,
+          'END:VEVENT',
+          'END:VCALENDAR'
+        ].join('\r\n');
+
+        try {
+          const blob = new Blob([icsContent], { type: 'text/calendar;charset=utf-8' });
+          const url = URL.createObjectURL(blob);
+          const a = document.createElement('a');
+          a.href = url;
+          a.download = 'tanesha-nabeeb-wedding.ics';
+          document.body.appendChild(a);
+          a.click();
+          document.body.removeChild(a);
+          URL.revokeObjectURL(url);
+        } catch (_) {}
+
+        const shareText = `${summary} — ${state.weddingDateText} (11:00 AM) at ${location}`;
+        copyTextToClipboard(shareText);
+
+        showToast('Save the Date downloaded & copied!');
+      });
+
+      // Copy RSVP phone numbers helper
+      document.querySelectorAll('.copy-phone-btn').forEach((btn) => {
+        btn.addEventListener('click', () => {
+          const phone = btn.getAttribute('data-copy-phone');
+          if (!phone) return;
+          copyTextToClipboard(phone);
+          showToast(state.lang === 'ur' ? `نمبر کاپی ہو گیا: ${phone}` : `Copied number: ${phone}`);
+        });
+      });
+
+      // Live "Counting Down to Forever" timer
+      function updateCountdown() {
+        const targetTime = new Date(state.countdownIso).getTime();
+        const now = Date.now();
+        const diff = isNaN(targetTime) ? 0 : Math.max(0, targetTime - now);
+
+        const days = Math.floor(diff / (1000 * 60 * 60 * 24));
+        const hours = Math.floor((diff / (1000 * 60 * 60)) % 24);
+        const minutes = Math.floor((diff / (1000 * 60)) % 60);
+        const seconds = Math.floor((diff / 1000) % 60);
+
+        document.getElementById('cd-days').textContent = String(days).padStart(2, '0');
+        document.getElementById('cd-hours').textContent = String(hours).padStart(2, '0');
+        document.getElementById('cd-minutes').textContent = String(minutes).padStart(2, '0');
+        document.getElementById('cd-seconds').textContent = String(seconds).padStart(2, '0');
+      }
+
+      // Language toggle ("Urdu" / "English")
+      function applyLanguage(lang) {
+        state.lang = lang;
+        const dict = TRANSLATIONS[lang] || TRANSLATIONS.en;
+
+        document.querySelectorAll('[data-i18n]').forEach((el) => {
+          const key = el.getAttribute('data-i18n');
+          if (dict[key]) {
+            el.textContent = dict[key];
+          }
+        });
+
+        document.getElementById('music-label').textContent = isMusicPlaying ? dict.musicOn : dict.musicOff;
+        document.getElementById('lang-btn-label').textContent = dict.langToggleLabel;
+
+        // Translate dynamic fields when toggled unless customized differently
+        if (lang === 'ur') {
+          document.getElementById('welcome-note').textContent = dict.welcomeNoteText;
+          document.getElementById('wedding-date-display').textContent = dict.weddingDateDisplay;
+          document.getElementById('countdown-target-text').textContent = dict.countdownUntil;
+          document.getElementById('venue-name').textContent = dict.venueNameText;
+          document.getElementById('venue-address').textContent = dict.venueAddressText;
+          document.getElementById('footer-names').textContent = 'تنیشا علی شاہ اور نبیب احمد';
+        } else {
+          renderCardState();
+        }
+
+        const mainEl = document.getElementById('invitation-main');
+        mainEl.classList.toggle('urdu-text', lang === 'ur');
+      }
+
+      document.getElementById('lang-toggle-btn').addEventListener('click', () => {
+        const nextLang = state.lang === 'en' ? 'ur' : 'en';
+        applyLanguage(nextLang);
+        showToast(nextLang === 'ur' ? 'اردو زبان فعال ہو گئی' : 'Switched to English');
+      });
+
+      // Render dynamic state values into DOM
+      function renderCardState() {
+        document.title = `${state.couple} — Wedding Invitation`;
+        document.getElementById('cover-couple-names').textContent = state.shortCouple || state.couple;
+        document.getElementById('footer-names').textContent = state.couple;
+        document.getElementById('welcome-note').textContent = state.welcomeNote;
+        document.getElementById('wedding-date-display').textContent = state.weddingDateText;
+        document.getElementById('countdown-target-text').textContent = 'Until Sunday, 20th December 2026 • 11:00 AM';
+        document.getElementById('venue-name').textContent = state.venueName;
+        document.getElementById('venue-address').textContent = state.venueAddress;
+
+        const mapQuery = encodeURIComponent(`${state.venueName} ${state.venueAddress}`);
+        document.getElementById('google-maps-link').href =
+          `https://www.google.com/maps/search/?api=1&query=${mapQuery}`;
+
+        updateCountdown();
+      }
+
+      // Customization Modal ("Use This Design")
+      const customizeModal = document.getElementById('customize-modal');
+      const customizeForm = document.getElementById('customize-form');
+
+      function openCustomizer() {
+        document.getElementById('input-couple').value = state.couple;
+        document.getElementById('input-date').value = state.weddingDateText;
+        document.getElementById('input-iso-date').value = (state.countdownIso || '2026-12-20').slice(0, 10);
+        document.getElementById('input-venue').value = state.venueName;
+        document.getElementById('input-address').value = state.venueAddress;
+        document.getElementById('input-note').value = state.welcomeNote;
+
+        customizeModal.classList.remove('hidden');
+        customizeModal.classList.add('flex');
+      }
+
+      function closeCustomizer() {
+        customizeModal.classList.add('hidden');
+        customizeModal.classList.remove('flex');
+      }
+
+      document.getElementById('customize-btn').addEventListener('click', openCustomizer);
+      document.getElementById('close-modal-btn').addEventListener('click', closeCustomizer);
+
+      customizeModal.addEventListener('click', (e) => {
+        if (e.target === customizeModal) {
+          closeCustomizer();
+        }
+      });
+
+      document.getElementById('reset-defaults-btn').addEventListener('click', () => {
+        Object.assign(state, DEFAULT_STATE);
+        renderCardState();
+        applyLanguage(state.lang);
+        openCustomizer();
+        showToast('Restored default design');
+      });
+
+      customizeForm.addEventListener('submit', (e) => {
+        e.preventDefault();
+        state.couple = document.getElementById('input-couple').value.trim() || DEFAULT_STATE.couple;
+        state.shortCouple = state.couple;
+        state.weddingDateText = document.getElementById('input-date').value.trim() || DEFAULT_STATE.weddingDateText;
+        const isoDateVal = document.getElementById('input-iso-date').value || '2026-12-20';
+        state.countdownIso = `${isoDateVal}T11:00:00`;
+        state.venueName = document.getElementById('input-venue').value.trim() || DEFAULT_STATE.venueName;
+        state.venueAddress = document.getElementById('input-address').value.trim() || DEFAULT_STATE.venueAddress;
+        state.welcomeNote = document.getElementById('input-note').value.trim() || DEFAULT_STATE.welcomeNote;
+
+        renderCardState();
+        closeCustomizer();
+        showToast('Invitation updated live!');
+      });
+
+      // Scroll reveal observer for smooth card entrance
+      function setupScrollReveal() {
+        const cards = document.querySelectorAll('.reveal-card');
+        if (!('IntersectionObserver' in window)) {
+          cards.forEach((c) => c.classList.add('is-visible'));
+          return;
+        }
+        const observer = new IntersectionObserver(
+          (entries) => {
+            entries.forEach((entry) => {
+              if (entry.isIntersecting) {
+                entry.target.classList.add('is-visible');
+                observer.unobserve(entry.target);
+              }
+            });
+          },
+          { threshold: 0.12 }
+        );
+        cards.forEach((card) => observer.observe(card));
+      }
+
+      // Initialize everything cleanly on load & resize
+      window.addEventListener('DOMContentLoaded', () => {
+        renderCardState();
+        spawnFloatingElements();
+        initScratchCanvas();
+        setupScrollReveal();
+        setInterval(updateCountdown, 1000);
+      });
+
+      window.addEventListener('resize', () => {
+        initScratchCanvas();
+      });
+    })();
+  </script>
+</body>
+</html>
